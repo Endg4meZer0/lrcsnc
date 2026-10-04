@@ -15,7 +15,7 @@ const (
 	EventTypePlaybackStatusChanged EventType = "PlaybackStatusChanged"
 	EventTypeRateChanged           EventType = "RateChanged"
 	EventTypeLyricsStateChanged    EventType = "LyricsStateChanged"
-	EventTypeLyricsChanged         EventType = "LyricsChanged"
+	EventTypeLyricsDataChanged     EventType = "LyricsChanged"
 	EventTypeOverwriteRequired     EventType = "OverwriteRequired"
 	EventTypeServerClosed          EventType = "ServerClosed"
 	EventTypeConfigReloaded        EventType = "ConfigReloaded" // only for client

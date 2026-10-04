@@ -2,6 +2,7 @@ package lrclib
 
 import (
 	"encoding/json"
+	"fmt"
 	"math"
 	"strings"
 
@@ -19,8 +20,11 @@ type LrcLibResponse struct {
 	Album        string  `json:"albumName"`
 	Duration     float64 `json:"duration"`
 	Instrumental bool    `json:"instrumental"`
+	HasWordSync  bool    `json:"hasWordSync"`
 	PlainLyrics  string  `json:"plainLyrics"`
 	SyncedLyrics string  `json:"syncedLyrics"`
+	// TODO: support word sync in lyricsfile
+	Lyricsfile string `json:"lyricsfile"`
 }
 
 type LrcLibResponses []LrcLibResponse
@@ -28,20 +32,19 @@ type LrcLibResponses []LrcLibResponse
 func responseListToLyricsData(song *playerStruct.Song, bytes []byte) (lyricStruct.LyricsData, error) {
 	resps, err := parseResps(bytes)
 	if err != nil {
-		return lyricStruct.LyricsData{LyricsState: types.LyricsStateUnknown}, err
+		return lyricStruct.LyricsData{State: types.LyricsStateUnknown}, err
 	}
 
 	if len(resps) == 0 {
-		return lyricStruct.LyricsData{LyricsState: types.LyricsStateNotFound}, errs.NotFound
+		return lyricStruct.LyricsData{State: types.LyricsStateNotFound}, errs.NotFound
 	}
 
 	resp := resps.pickBest(song)
 	if resp.Title != "" && resp.Artist != "" {
-		lyricsData := resp.toLyricsData()
-		return lyricsData, nil
+		return resp.toLyricsData()
 	}
 
-	return lyricStruct.LyricsData{LyricsState: types.LyricsStateNotFound}, errs.NotFound
+	return lyricStruct.LyricsData{State: types.LyricsStateNotFound}, errs.NotFound
 }
 
 func parseResps(data []byte) (LrcLibResponses, error) {
@@ -59,24 +62,28 @@ func parseResps(data []byte) (LrcLibResponses, error) {
 	return LrcLibResponses{out}, nil
 }
 
-func (resp LrcLibResponse) toLyricsData() (out lyricStruct.LyricsData) {
+func (resp LrcLibResponse) toLyricsData() (out lyricStruct.LyricsData, err error) {
 	if !resp.Instrumental && resp.PlainLyrics == "" && resp.SyncedLyrics == "" {
-		out.LyricsState = types.LyricsStateUnknown
+		out.State = types.LyricsStateUnknown
 	}
 
 	if resp.Instrumental {
-		out.LyricsState = types.LyricsStateInstrumental
+		out.State = types.LyricsStateInstrumental
 		return
 	}
 
 	if resp.PlainLyrics != "" && resp.SyncedLyrics == "" {
-		out.Lyrics = formats.Formats[types.LyricsFormatLrcPlain].Convert(resp.PlainLyrics)
-		out.LyricsState = types.LyricsStatePlain
+		out, err = formats.Formats[types.LyricsFormatLRC].Convert(resp.PlainLyrics)
+		if out.State != types.LyricsStatePlain {
+			return lyricStruct.New(), fmt.Errorf("failed to parse lyrics: expected plain lyrics, got %s", out.State)
+		}
 		return
 	}
 
-	out.Lyrics = formats.Formats[types.LyricsFormatLrcSynced].Convert(resp.SyncedLyrics)
-	out.LyricsState = types.LyricsStateSynced
+	out, err = formats.Formats[types.LyricsFormatLRC].Convert(resp.SyncedLyrics)
+	if out.State != types.LyricsStateSyncedLine {
+		return lyricStruct.New(), fmt.Errorf("failed to parse lyrics: expected synced line lyrics, got %s", out.State)
+	}
 
 	return
 }

@@ -77,7 +77,7 @@ func (c *client) setTemplateReplacer() {
 				return strings.ToLower(string(global.Player.P.PlaybackStatus))
 			},
 			"lyrics-status": func() string {
-				return global.Player.P.Song.LyricsData.LyricsState.String()
+				return global.Player.P.Song.LyricsData.State.String()
 			},
 			"player-name": func() string {
 				return global.Player.P.Name

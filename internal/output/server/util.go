@@ -8,7 +8,7 @@ var lastEventTypes []event.EventType = []event.EventType{
 	event.EventTypeSongChanged,
 	event.EventTypePlaybackStatusChanged,
 	event.EventTypeLyricsStateChanged,
-	event.EventTypeLyricsChanged,
+	event.EventTypeLyricsDataChanged,
 	event.EventTypeActiveLyricChanged,
 	event.EventTypeOverwriteRequired,
 }

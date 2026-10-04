@@ -13,15 +13,18 @@ import (
 func (l Provider) Get(song playerStruct.Song) (lyricStruct.LyricsData, error) {
 	var body []byte
 	var err error
-	var res lyricStruct.LyricsData = lyricStruct.LyricsData{LyricsState: types.LyricsStateNotFound}
+	var res lyricStruct.LyricsData = lyricStruct.LyricsData{State: types.LyricsStateNotFound}
 
 	if global.Config.C.Lyrics.LrcLibProviderConfig.EnableFirstGetRequest {
 		log.Debug("lyrics/providers/lrclib/get", "Trying to get lyrics directly...")
 		body, err = getLyrics(song.Metadata.Title, strings.Join(song.Metadata.Artists, ", "), song.Metadata.Album, song.Metadata.Duration)
 		if err == nil {
 			outs, err := parseResps(body)
-			if err == nil && outs[0].toLyricsData().LyricsState != types.LyricsStatePlain {
-				return outs[0].toLyricsData(), nil
+			if err == nil {
+				lyrData, err := outs[0].toLyricsData()
+				if err == nil && lyrData.State != types.LyricsStatePlain {
+					return lyrData, nil
+				}
 			}
 		}
 		log.Debug("lyrics/providers/lrclib/get", "Failed to get lyrics directly")

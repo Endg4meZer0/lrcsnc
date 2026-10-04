@@ -5,6 +5,7 @@ package setup
 import (
 	"fmt"
 	"os"
+	"path"
 
 	"lrcsnc/internal/config"
 	"lrcsnc/internal/config/consts"
