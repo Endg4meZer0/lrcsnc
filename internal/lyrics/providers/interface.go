@@ -17,4 +17,5 @@ type Provider interface {
 var Providers = map[types.LyricsProviderType]Provider{
 	types.LyricsProviderLocal:  local.Provider{},
 	types.LyricsProviderLrclib: lrclib.Provider{},
+	//TODO: types.LyricsProviderCustom: custom.Provider{},
 }
