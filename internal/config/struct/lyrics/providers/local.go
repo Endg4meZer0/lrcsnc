@@ -1,6 +1,8 @@
 package providers
 
+import "lrcsnc/internal/pkg/types"
+
 type LocalProviderConfig struct {
-	TryEmbeddedFirst bool `toml:"try-embedded-first"`
-	CacheInternally  bool `toml:"cache-internally"`
+	Sources         []types.LocalLyricsSource `toml:"sources"`
+	CacheInternally bool                      `toml:"cache-internally"`
 }

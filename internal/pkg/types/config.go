@@ -54,3 +54,17 @@ func (l LogLevelType) ToInt() int {
 		return -1
 	}
 }
+
+type LocalLyricsSource string
+
+const (
+	LocalLyricsSourceEmbedded LocalLyricsSource = "embedded"
+	LocalLyricsSourceLRC      LocalLyricsSource = "lrc"
+	LocalLyricsSourceTTML     LocalLyricsSource = "ttml"
+)
+
+func IsValidLocalLyricsSource(str string) bool {
+	return str == string(LocalLyricsSourceEmbedded) ||
+		str == string(LocalLyricsSourceLRC) ||
+		str == string(LocalLyricsSourceTTML)
+}
