@@ -18,5 +18,5 @@ func (p *Player) Update(name string, ps types.PlaybackStatus, ldp, rate float64,
 	p.LastDetectedPosition = ldp
 	p.Rate = rate
 	p.Song.Metadata = md
-	p.Song.LyricsData.LyricsState = types.LyricsStateLoading
+	p.Song.LyricsData.State = types.LyricsStateLoading
 }

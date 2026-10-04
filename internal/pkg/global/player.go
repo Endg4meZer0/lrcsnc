@@ -17,7 +17,7 @@ var Player = struct {
 		Rate:                 1.0,
 		Song: playerStruct.Song{
 			LyricsData: lyricStruct.LyricsData{
-				LyricsState: types.LyricsStateUnknown,
+				State: types.LyricsStateUnknown,
 			},
 		},
 	},
