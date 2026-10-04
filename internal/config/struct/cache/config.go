@@ -19,7 +19,7 @@ type StoreConditionConfig struct {
 // if the option, corresponding to it, is enabled. Otherwise, returns false.
 func (c *StoreConditionConfig) IsEnabledFor(ls types.LyricsState) bool {
 	switch ls {
-	case types.LyricsStateSynced:
+	case types.LyricsStateSyncedLine, types.LyricsStateSyncedWord:
 		return c.IfSynced
 	case types.LyricsStatePlain:
 		return c.IfPlain

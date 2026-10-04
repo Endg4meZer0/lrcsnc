@@ -3,34 +3,25 @@ package types
 type LyricsFormat string
 
 const (
-	LyricsFormatLrcPlain  = "lrc-plain"
-	LyricsFormatLrcSynced = "lrc-synced"
+	LyricsFormatLRC  = "lrc"
+	LyricsFormatTTML = "ttml"
 )
-
-func (lf LyricsFormat) ToLyricsState() LyricsState {
-	switch lf {
-	case LyricsFormatLrcPlain:
-		return LyricsStatePlain
-	case LyricsFormatLrcSynced:
-		return LyricsStateSynced
-	default:
-		return LyricsStateUnknown
-	}
-}
 
 type LyricsState byte
 
 const (
-	LyricsStateSynced       LyricsState = 0
-	LyricsStatePlain        LyricsState = 1
-	LyricsStateInstrumental LyricsState = 2
-	LyricsStateNotFound     LyricsState = 3
-	LyricsStateLoading      LyricsState = 4
-	LyricsStateUnknown      LyricsState = 5
+	LyricsStateSyncedWord LyricsState = iota
+	LyricsStateSyncedLine
+	LyricsStatePlain
+	LyricsStateInstrumental
+	LyricsStateNotFound
+	LyricsStateLoading
+	LyricsStateUnknown
 )
 
 var lyricsStateStrings = map[LyricsState]string{
-	LyricsStateSynced:       "synced",
+	LyricsStateSyncedWord:   "synced-word",
+	LyricsStateSyncedLine:   "synced-line",
 	LyricsStatePlain:        "plain",
 	LyricsStateInstrumental: "instrumental",
 	LyricsStateNotFound:     "not-found",
@@ -44,7 +35,7 @@ func (l LyricsState) String() string {
 
 func (l LyricsState) ToCacheStoreCondition() CacheStoreConditionType {
 	switch l {
-	case LyricsStateSynced:
+	case LyricsStateSyncedWord, LyricsStateSyncedLine:
 		return CacheStoreConditionSynced
 	case LyricsStatePlain:
 		return CacheStoreConditionPlain

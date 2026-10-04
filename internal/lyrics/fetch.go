@@ -38,7 +38,7 @@ func Fetch() (lyricStruct.LyricsData, error) {
 
 	log.Debug("lyrics/fetch", "Trying to fetch lyrics using providers...")
 
-	go server.ReceiveEvent(event.Event{
+	go server.EmitEvent(event.Event{
 		Type: event.EventTypeLyricsStateChanged,
 		Data: event.EventTypeLyricsStateChangedData{
 			State: types.LyricsStateLoading,
@@ -46,7 +46,7 @@ func Fetch() (lyricStruct.LyricsData, error) {
 	})
 
 	var lyrData lyricStruct.LyricsData
-	lyrData.LyricsState = types.LyricsStateNotFound
+	lyrData.State = types.LyricsStateNotFound
 	var providerFound types.LyricsProviderType
 	for _, provider := range global.Config.C.Lyrics.Providers {
 		log.Debug("lyrics/fetch", fmt.Sprintf("Now using provider \"%v\"", provider))
@@ -61,25 +61,25 @@ func Fetch() (lyricStruct.LyricsData, error) {
 			continue
 		}
 
-		if res.LyricsState == types.LyricsStateSynced || res.LyricsState == types.LyricsStateInstrumental {
+		if res.State == types.LyricsStateSyncedWord || res.State == types.LyricsStateSyncedLine || res.State == types.LyricsStateInstrumental {
 			log.Debug("lyrics/fetch", "Found synced lyrics (or an instrumental tag); skipping other providers")
 			lyrData = res
 			providerFound = provider
 			break
-		} else if res.LyricsState == types.LyricsStatePlain && lyrData.LyricsState != types.LyricsStatePlain {
+		} else if res.State == types.LyricsStatePlain && lyrData.State != types.LyricsStatePlain {
 			log.Debug("lyrics/fetch", "Found plain lyrics; saving in case nothing else will be found")
 			lyrData = res
 			providerFound = provider
 		}
 	}
-	if lyrData.LyricsState == types.LyricsStateNotFound {
+	if lyrData.State == types.LyricsStateNotFound {
 		return lyrData, errs.NotFound
 	}
 
 	log.Debug("lyrics/fetch", "Lyrics were successfully fetched")
 
 	if global.Config.C.Cache.Enabled &&
-		global.Config.C.Cache.StoreCondition.IsEnabledFor(lyrData.LyricsState) &&
+		global.Config.C.Cache.StoreCondition.IsEnabledFor(lyrData.State) &&
 		(providerFound != types.LyricsProviderLocal || providerFound == types.LyricsProviderLocal && global.Config.C.Lyrics.LocalProviderConfig.CacheInternally) {
 		song.LyricsData = lyrData
 		cache.StorageInstance.Store(&song)
