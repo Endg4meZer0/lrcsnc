@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"lrcsnc/internal/config"
+	"lrcsnc/internal/config/consts"
 	"lrcsnc/internal/pkg/global"
 	"lrcsnc/internal/pkg/log"
 	"lrcsnc/internal/pkg/types"
@@ -19,6 +20,7 @@ var opts struct {
 	LogPath              string `long:"log-file" description:"Sets the log file path to use." default:"$HOME/.local/state/lrcsnc/log" env:"LRCSNC_LOG_FILE"`
 	LogLevel             string `long:"log-level" description:"Sets the log level used by logger." default:"info" choice:"debug" choice:"info" choice:"warn" choice:"error" choice:"fatal" env:"LRCSNC_LOG_LEVEL"`
 	ConfigPath           string `short:"c" long:"config" description:"Sets the config file to use" env:"LRCSNC_CONFIG"`
+	ConfigGenerateUser   bool   `long:"config-gen-user" description:"Generates a config from the default one and places it in to the user config directory, then exits" env:"LRCSNC_CONFIG_GEN_USER"`
 	ConfigGeneratePath   string `long:"config-gen" description:"Generates a config from the default one and places it in the specified path, then exits" env:"LRCSNC_CONFIG_GEN"`
 	IsServer             bool   `short:"s" long:"server" description:"Start lrcsnc in server mode. Requires protocol and listen path to be set." env:"LRCSNC_SERVER"`
 	Protocol             string `short:"p" long:"protocol" description:"Sets the protocol to use for net connections." choice:"unix" choice:"tcp" choice:"tcp4" choice:"tcp6" env:"LRCSNC_PROTOCOL"`
@@ -45,9 +47,20 @@ func Setup() {
 		os.Exit(0)
 	}
 
+	if opts.ConfigGenerateUser {
+		userCfgDir, err := os.UserConfigDir()
+		if err != nil {
+			log.Fatal("setup", fmt.Sprintf("Failed to generate config to user config directory: %s", err))
+		}
+		if err := config.CopyDefaultTo(path.Join(userCfgDir, consts.ConfigDefaultRelativePath)); err != nil {
+			log.Fatal("setup", fmt.Sprintf("Failed to generate config to user config directory: %s", err))
+		}
+		os.Exit(0)
+	}
+
 	if opts.ConfigGeneratePath != "" {
 		if err := config.CopyDefaultTo(opts.ConfigGeneratePath); err != nil {
-			log.Fatal("setup", fmt.Sprintf("Failed to generate config to '%s': %s", opts.ConfigGeneratePath, err.Error()))
+			log.Fatal("setup", fmt.Sprintf("Failed to generate config to '%s': %s", opts.ConfigGeneratePath, err))
 		}
 		os.Exit(0)
 	}

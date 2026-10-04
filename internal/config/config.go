@@ -5,6 +5,7 @@ import (
 	"os"
 	"path"
 
+	"lrcsnc/internal/config/consts"
 	errs "lrcsnc/internal/config/errors"
 	configStruct "lrcsnc/internal/config/struct"
 	"lrcsnc/internal/output/client"
@@ -14,11 +15,6 @@ import (
 	"lrcsnc/internal/pkg/log"
 
 	"github.com/pelletier/go-toml/v2"
-)
-
-const (
-	configRelativePath = "lrcsnc/config.toml"
-	systemWidePath     = "/etc/lrcsnc/config.toml"
 )
 
 func Parse(configFile []byte) error {
@@ -86,11 +82,11 @@ func ReadUserWide() error {
 		return err
 	}
 
-	return Read(path.Join(userConfigDir, configRelativePath))
+	return Read(path.Join(userConfigDir, consts.ConfigDefaultRelativePath))
 }
 
 func ReadSystemWide() error {
-	return Read(systemWidePath)
+	return Read(consts.ConfigSystemWidePath)
 }
 
 func Update() {
