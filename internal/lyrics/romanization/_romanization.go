@@ -34,7 +34,7 @@ var zhUnicodeRangeTable = []*unicode.RangeTable{
 }
 
 // Returns romanized lyrics (or the same lyrics if the language is not supported)
-func Romanize(lyrics []lyricStruct.Lyric) {
+func Romanize(lyrics []lyricStruct.Line) {
 	global.Config.M.Lock()
 
 	if !global.Config.C.Lyrics.Romanization.IsEnabled() {
@@ -59,7 +59,7 @@ func Romanize(lyrics []lyricStruct.Lyric) {
 
 // getLang returns the detected languages that are supported by romanization module
 // in form of the Language bit set.
-func getLang(lyric lyricStruct.Lyric) (lang Language) {
+func getLang(lyric lyricStruct.Line) (lang Language) {
 	global.Config.M.Lock()
 	defer global.Config.M.Unlock()
 
