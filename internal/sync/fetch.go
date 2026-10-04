@@ -14,7 +14,7 @@ import (
 var lastDownloadStart time.Time
 
 func fetchLyrics() {
-	go server.ReceiveEvent(event.Event{
+	go server.EmitEvent(event.Event{
 		Type: event.EventTypeSongChanged,
 		Data: event.EventTypeSongChangedData{
 			Title:    global.Player.P.Song.Metadata.Title,
@@ -47,11 +47,11 @@ func fetchLyrics() {
 		global.Player.P.Song.LyricsData = lyricsData
 		global.Player.M.Unlock()
 
-		go server.ReceiveEvent(event.Event{Type: event.EventTypeLyricsStateChanged, Data: event.EventTypeLyricsStateChangedData{
-			State: global.Player.P.Song.LyricsData.LyricsState,
+		go server.EmitEvent(event.Event{Type: event.EventTypeLyricsStateChanged, Data: event.EventTypeLyricsStateChangedData{
+			State: global.Player.P.Song.LyricsData.State,
 		}})
 
-		go server.ReceiveEvent(event.Event{Type: event.EventTypeLyricsChanged, Data: event.EventTypeLyricsChangedData{
+		go server.EmitEvent(event.Event{Type: event.EventTypeLyricsDataChanged, Data: event.EventTypeLyricsChangedData{
 			Lyrics: global.Player.P.Song.LyricsData.Lyrics,
 		}})
 

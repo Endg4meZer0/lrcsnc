@@ -69,17 +69,17 @@ func (s *Storage) Fetch(song *playerStruct.Song) (lyricStruct.LyricsData, CacheS
 	err := s.db.QueryRow(q, args...).Scan(&lyrData, &lyrState, &updatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		log.Debug("cache", "Failed to fetch cached lyrics; no such entry is present (cache miss).")
-		return lyricStruct.LyricsData{LyricsState: types.LyricsStateNotFound}, CacheStateNonExistant
+		return lyricStruct.LyricsData{State: types.LyricsStateNotFound}, CacheStateNonExistant
 	} else if err != nil {
 		log.Error("cache", fmt.Sprintf("Failed to fetch cached lyrics; error: %v", err))
-		return lyricStruct.LyricsData{LyricsState: types.LyricsStateNotFound}, CacheStateNonExistant
+		return lyricStruct.LyricsData{State: types.LyricsStateNotFound}, CacheStateNonExistant
 	}
 
 	var lyrics lyricStruct.Lyrics
 	err = json.Unmarshal([]byte(lyrData), &lyrics)
 	if err != nil {
 		log.Error("cache", fmt.Sprintf("Failed to unmarshal lyrics data from cache; error: %v", err))
-		return lyricStruct.LyricsData{LyricsState: types.LyricsStateNotFound}, CacheStateNonExistant
+		return lyricStruct.LyricsData{State: types.LyricsStateNotFound}, CacheStateNonExistant
 	}
 
 	var cacheState CacheState = CacheStateExpired
@@ -87,7 +87,7 @@ func (s *Storage) Fetch(song *playerStruct.Song) (lyricStruct.LyricsData, CacheS
 		cacheState = CacheStateActive
 	}
 
-	return lyricStruct.LyricsData{Lyrics: lyrics, LyricsState: types.LyricsState(lyrState)}, cacheState
+	return lyricStruct.LyricsData{Lyrics: lyrics, State: types.LyricsState(lyrState)}, cacheState
 }
 
 func (s *Storage) Store(song *playerStruct.Song) error {

@@ -16,7 +16,7 @@ func messageReceiver() {
 		log.Debug("sync/messageReceiver", fmt.Sprintf("Received message: %v", msg))
 		switch msg.Type {
 		case signals.SignalReady, signals.SignalPlayerChanged:
-			go server.ReceiveEvent(event.Event{
+			go server.EmitEvent(event.Event{
 				Type: event.EventTypePlayerChanged,
 				Data: event.EventTypePlayerChangedData{
 					Name: global.Player.P.Name,
@@ -25,7 +25,7 @@ func messageReceiver() {
 			if global.Player.P.PlaybackStatus != types.PlaybackStatusStopped {
 				fetchLyrics()
 			}
-			go server.ReceiveEvent(event.Event{
+			go server.EmitEvent(event.Event{
 				Type: event.EventTypePlaybackStatusChanged,
 				Data: event.EventTypePlaybackStatusChangedData{
 					PlaybackStatus: global.Player.P.PlaybackStatus,
@@ -49,7 +49,7 @@ func messageReceiver() {
 				global.Player.P.LastDetectedPosition = 0
 			}
 
-			go server.ReceiveEvent(event.Event{
+			go server.EmitEvent(event.Event{
 				Type: event.EventTypePlaybackStatusChanged,
 				Data: event.EventTypePlaybackStatusChangedData{
 					PlaybackStatus: global.Player.P.PlaybackStatus,
@@ -65,7 +65,7 @@ func messageReceiver() {
 			// If the rate has changed...
 			global.Player.M.Lock()
 			global.Player.P.Rate = msg.Data.(float64)
-			go server.ReceiveEvent(event.Event{
+			go server.EmitEvent(event.Event{
 				Type: event.EventTypeRateChanged,
 				Data: event.EventTypeRateChangedData{
 					Rate: global.Player.P.Rate,
@@ -80,7 +80,7 @@ func messageReceiver() {
 			// If the metadata has changed...
 			global.Player.M.Lock()
 			global.Player.P.Song.Metadata = msg.Data.(playerStruct.SongMetadata)
-			global.Player.P.Song.LyricsData.LyricsState = types.LyricsStateLoading
+			global.Player.P.Song.LyricsData.State = types.LyricsStateLoading
 			global.Player.M.Unlock()
 
 			// ...we need to fetch new lyrics

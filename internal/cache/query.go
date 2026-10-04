@@ -47,7 +47,7 @@ func insertQuery(song *playerStruct.Song) (string, []any) {
 	ib := sqlbuilder.NewInsertBuilder()
 	ib.ReplaceInto(_DB_TABLE_NAME)
 	ib.Cols("title", "artists", "album", "duration", "lyrics", "state", "updated_at")
-	ib.Values(song.Metadata.Title, strings.Join(song.Metadata.Artists, ", "), song.Metadata.Album, song.Metadata.Duration, song.LyricsData.Lyrics.ToJSON(), byte(song.LyricsData.LyricsState), time.Now())
+	ib.Values(song.Metadata.Title, strings.Join(song.Metadata.Artists, ", "), song.Metadata.Album, song.Metadata.Duration, song.LyricsData.Lyrics.ToJSON(), byte(song.LyricsData.State), time.Now())
 
 	return ib.BuildWithFlavor(sqlbuilder.SQLite)
 }

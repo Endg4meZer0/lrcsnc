@@ -10,7 +10,7 @@ type EventTypeActiveLyricChangedData struct {
 	Index int
 	// Lyric is lyric itself. If the lyric is empty, it is
 	// considered an instrumental lyric.
-	Lyric lyricStruct.Lyric
+	Lyric lyricStruct.Line
 	// Multiplier is the number of times the lyric repeated itself
 	// in the text up to this moment.
 	Multiplier int

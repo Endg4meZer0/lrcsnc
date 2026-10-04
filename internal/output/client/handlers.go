@@ -77,7 +77,7 @@ func (c *client) handleRateChanged(d event.EventTypeRateChangedData) {
 func (c *client) handleLyricsStateChanged(d event.EventTypeLyricsStateChangedData) {
 	if c.conn != nil {
 		global.Player.M.Lock()
-		global.Player.P.Song.LyricsData.LyricsState = d.State
+		global.Player.P.Song.LyricsData.State = d.State
 		global.Player.M.Unlock()
 	}
 

@@ -83,8 +83,8 @@ func (c *client) instrumentalLoop() {
 		if global.Player.P.PlaybackStatus != types.PlaybackStatusStopped {
 			var stringToPrint string
 
-			switch global.Player.P.Song.LyricsData.LyricsState {
-			case types.LyricsStateSynced, types.LyricsStateInstrumental:
+			switch global.Player.P.Song.LyricsData.State {
+			case types.LyricsStateSyncedLine, types.LyricsStateInstrumental:
 				stringToPrint = strings.NewReplacer("%lyric%", "", "%multiplier%", "").Replace(global.Config.C.Client.Format.Lyric)
 			case types.LyricsStatePlain:
 				stringToPrint = global.Config.C.Client.Format.NoSyncedLyrics

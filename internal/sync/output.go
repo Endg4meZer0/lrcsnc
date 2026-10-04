@@ -27,21 +27,20 @@ func stopLyricsSync() {
 func lyricsSynchronizer() {
 	for {
 		<-lyricsTimer.C
-		if global.Player.P.Song.LyricsData.LyricsState != types.LyricsStateSynced {
-			go server.ReceiveEvent(event.Event{
+		if global.Player.P.Song.LyricsData.State != types.LyricsStateSynced {
+			go server.EmitEvent(event.Event{
 				Type: event.EventTypeActiveLyricChanged,
 				Data: event.EventTypeActiveLyricChangedData{
 					Index:        -1,
-					Lyric:        lyricStruct.Lyric{Timing: 0, Text: ""},
+					Lyric:        lyricStruct.Line{Timing: 0, Text: ""},
 					Multiplier:   0,
 					TimeUntilEnd: 0,
 					Resync:       resyncFlag,
 				},
 			})
 		} else {
-			// 5999.99s is basically the maximum limit of .lrc files' timestamps AFAIK, so 6000s is unreachable
 			currentLyricTiming := -1.0
-			nextLyricTiming := 6000.0
+			nextLyricTiming := math.MaxFloat64
 			newLyricIndex := -1
 
 			for i, lyric := range global.Player.P.Song.LyricsData.Lyrics {
@@ -58,11 +57,11 @@ func lyricsSynchronizer() {
 			lyricsTimerDuration := time.Duration(int64(math.Abs(nextLyricTiming-global.Player.P.LastDetectedPosition)*1000)) * time.Millisecond
 
 			if currentLyricTiming == -1 || (global.Player.P.PlaybackStatus == types.PlaybackStatusPlaying && writtenTiming != currentLyricTiming) {
-				lyric := lyricStruct.Lyric{Timing: 0, Text: ""}
+				lyric := lyricStruct.Line{Timing: 0, Text: ""}
 				if newLyricIndex >= 0 && newLyricIndex < len(global.Player.P.Song.LyricsData.Lyrics) {
 					lyric = global.Player.P.Song.LyricsData.Lyrics[newLyricIndex]
 				}
-				go server.ReceiveEvent(event.Event{
+				go server.EmitEvent(event.Event{
 					Type: event.EventTypeActiveLyricChanged,
 					Data: event.EventTypeActiveLyricChangedData{
 						Index:        newLyricIndex,

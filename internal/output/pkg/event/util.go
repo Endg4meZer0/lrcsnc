@@ -35,7 +35,7 @@ func MakeDefaultEvent(et EventType) (e Event) {
 	case EventTypeActiveLyricChanged:
 		e.Data = EventTypeActiveLyricChangedData{
 			Index:        -1,
-			Lyric:        lyricStruct.Lyric{Timing: 0, Text: ""},
+			Lyric:        lyricStruct.Line{Timing: 0, Text: ""},
 			Multiplier:   0,
 			TimeUntilEnd: 0,
 			Resync:       false,

@@ -108,7 +108,7 @@ func (c *client) handleEvent(e event.Event) {
 		c.handleRateChanged(e.Data.(event.EventTypeRateChangedData))
 	case event.EventTypeLyricsStateChanged:
 		c.handleLyricsStateChanged(e.Data.(event.EventTypeLyricsStateChangedData))
-	case event.EventTypeLyricsChanged:
+	case event.EventTypeLyricsDataChanged:
 		c.handleLyricsChanged(e.Data.(event.EventTypeLyricsChangedData))
 	case event.EventTypeOverwriteRequired:
 		c.handleOverwriteRequired(e.Data.(event.EventTypeOverwriteRequiredData))

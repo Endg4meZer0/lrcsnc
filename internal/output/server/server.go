@@ -100,7 +100,7 @@ func InitServer() {
 	}()
 }
 
-func ReceiveEvent(e event.Event) {
+func EmitEvent(e event.Event) {
 	srv.handleEvent(e)
 }
 
@@ -129,7 +129,7 @@ func (s *server) handleEvent(e event.Event) {
 			s.lastEvents[3] = e
 		case event.EventTypeLyricsStateChanged:
 			s.lastEvents[4] = e
-		case event.EventTypeLyricsChanged:
+		case event.EventTypeLyricsDataChanged:
 			s.lastEvents[5] = e
 		case event.EventTypeActiveLyricChanged:
 			s.lastEvents[6] = e
