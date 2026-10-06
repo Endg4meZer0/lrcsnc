@@ -7,7 +7,7 @@ import (
 
 type Format struct{}
 
-func (Format) Convert(data string) (lyricStruct.LyricsData, error) {
+func (Format) ConvertFrom(data string) (lyricStruct.LyricsData, error) {
 	lrcType := DetectLrcFormat(data)
 	switch lrcType {
 	case LRCFormatSynced:

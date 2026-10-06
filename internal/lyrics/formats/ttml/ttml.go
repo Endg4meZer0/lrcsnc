@@ -13,7 +13,7 @@ import (
 
 type Format struct{}
 
-func (Format) Convert(data string) (lyricStruct.LyricsData, error) {
+func (Format) ConvertFrom(data string) (lyricStruct.LyricsData, error) {
 	ttml, err := gottml.ParseString(data)
 	if err != nil {
 		return lyricStruct.New(), err
