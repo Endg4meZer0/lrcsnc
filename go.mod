@@ -10,7 +10,7 @@ require (
 	github.com/huandu/go-sqlbuilder v1.39.1
 	github.com/jessevdk/go-flags v1.6.1
 	github.com/mattn/go-sqlite3 v1.14.34
-	github.com/pelletier/go-toml/v2 v2.2.3
+	github.com/pelletier/go-toml/v2 v2.4.3
 )
 
 require (
