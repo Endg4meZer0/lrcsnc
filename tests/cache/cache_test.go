@@ -31,14 +31,14 @@ func TestStoreGetCycle(t *testing.T) {
 			Duration: 12.12,
 		},
 		LyricsData: lyricStruct.LyricsData{
-			Lyrics: []lyricStruct.Lyric{
+			Lyrics: []lyricStruct.Line{
 				{Timing: 4.12, Text: "Pam-pam-pampararam"},
 				{Timing: 7.54, Text: "Pam-pam-pam-param-pamparam"},
 			},
-			LyricsState: types.LyricsStateSynced,
+			State: types.LyricsStateSynced,
 		},
 	}
-	canStore := global.Config.C.Cache.StoreCondition.IsEnabledFor(testSong.LyricsData.LyricsState)
+	canStore := global.Config.C.Cache.StoreCondition.IsEnabledFor(testSong.LyricsData.State)
 	if canStore == false {
 		t.Error("[tests/cache/TestStoreGetCycle] ERROR: Failed to store lyrics in cache: store conditions are not working properly.")
 	}
@@ -57,10 +57,10 @@ func TestStoreGetCycle(t *testing.T) {
 
 	answerInfLifeSpan, cacheStateInfLifeSpan := cache.StorageInstance.Fetch(&testSong)
 
-	if len(answerInfLifeSpan.Lyrics) != 2 || answerInfLifeSpan.LyricsState != 0 || cacheStateInfLifeSpan != cache.CacheStateActive {
+	if len(answerInfLifeSpan.Lyrics) != 2 || answerInfLifeSpan.State != 0 || cacheStateInfLifeSpan != cache.CacheStateActive {
 		t.Errorf("[tests/cache/TestStoreGetCycle] ERROR: Received wrong cached data: expected %v, %v and %v, received %v, %v and %v",
-			testSong.LyricsData.Lyrics, testSong.LyricsData.LyricsState, cache.CacheStateActive,
-			answerInfLifeSpan.Lyrics, answerInfLifeSpan.LyricsState, cacheStateInfLifeSpan,
+			testSong.LyricsData.Lyrics, testSong.LyricsData.State, cache.CacheStateActive,
+			answerInfLifeSpan.Lyrics, answerInfLifeSpan.State, cacheStateInfLifeSpan,
 		)
 	}
 

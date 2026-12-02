@@ -16,3 +16,7 @@ type SongMetadata struct {
 	Url          string // where the file is located, see xesam:url
 	Duration     float64
 }
+
+func (sm *SongMetadata) IsEmpty() bool {
+	return sm.Title == ""
+}

@@ -11,17 +11,17 @@ func TestRomanize(t *testing.T) {
 	global.Config.C.Lyrics.Romanization.Chinese = true
 	global.Config.C.Lyrics.Romanization.Korean = true
 
-	krLyrics := []lyricStruct.Lyric{{Text: "어? 나한테 다가오니?"}}
-	zhLyrics := []lyricStruct.Lyric{{Text: "哦？你在接近我吗？"}}
-	romanLyrics := []lyricStruct.Lyric{{Text: "france?!?"}}
+	krLyrics := []lyricStruct.Line{{Text: "어? 나한테 다가오니?"}}
+	zhLyrics := []lyricStruct.Line{{Text: "哦？你在接近我吗？"}}
+	romanLyrics := []lyricStruct.Line{{Text: "france?!?"}}
 
 	romanization.Romanize(krLyrics)
 	romanization.Romanize(zhLyrics)
 	romanization.Romanize(romanLyrics)
 
-	rightAnswerKorean := []lyricStruct.Lyric{{Text: "Eo? Nahante dagaoni?"}}
-	rightAnswerChinese := []lyricStruct.Lyric{{Text: "Ó? Nǐzàijiējìnwǒma?"}}
-	rightAnswerDefault := []lyricStruct.Lyric{{Text: "france?!?"}}
+	rightAnswerKorean := []lyricStruct.Line{{Text: "Eo? Nahante dagaoni?"}}
+	rightAnswerChinese := []lyricStruct.Line{{Text: "Ó? Nǐzàijiējìnwǒma?"}}
+	rightAnswerDefault := []lyricStruct.Line{{Text: "france?!?"}}
 
 	if krLyrics[0] != rightAnswerKorean[0] ||
 		zhLyrics[0] != rightAnswerChinese[0] ||

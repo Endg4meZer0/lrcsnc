@@ -20,7 +20,7 @@ func (TTMLFile) Get(songFilePath string) (lyricStruct.LyricsData, error) {
 		return lyricStruct.New(), err
 	}
 
-	data, err := formats.Formats[types.LyricsFormatTTML].Convert(string(ttml))
+	data, err := formats.Formats[types.LyricsFormatTTML].ConvertFrom(string(ttml))
 	if err != nil {
 		return lyricStruct.New(), err
 	}

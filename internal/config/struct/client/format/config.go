@@ -1,8 +1,12 @@
 package format
 
 type Config struct {
-	Lyric          string             `toml:"lyric"`
-	Multiplier     string             `toml:"multiplier"`
+	Line       string `toml:"line"`
+	ActiveWord string `toml:"active-word"`
+	Multiplier string `toml:"multiplier"`
+}
+
+type ExtraConfig struct {
 	NotPlaying     string             `toml:"not-playing"`
 	NoLyrics       string             `toml:"no-lyrics"`
 	NoSyncedLyrics string             `toml:"no-synced-lyrics"`

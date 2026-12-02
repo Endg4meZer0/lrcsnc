@@ -10,7 +10,7 @@ import (
 func TestEventMarshal(t *testing.T) {
 
 	lyrCngEvent := event.Event{Type: event.EventTypeActiveLyricChanged, Data: event.EventTypeActiveLyricChangedData{
-		Lyric: lyricStruct.Lyric{
+		Lyric: lyricStruct.Line{
 			Timing: 123.11,
 			Text:   "yo~!",
 		},

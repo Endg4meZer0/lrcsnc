@@ -22,7 +22,7 @@ func (Embedded) Get(songFilePath string) (lyricStruct.LyricsData, error) {
 	}
 	// I believe tags are only used to save LRC-style lyrics,
 	// but if I'm proven wrong this will need a redo
-	data, err := formats.Formats[types.LyricsFormatLRC].Convert(md.Lyrics())
+	data, err := formats.Formats[types.LyricsFormatLRC].ConvertFrom(md.Lyrics())
 	if err != nil {
 		return lyricStruct.New(), err
 	}

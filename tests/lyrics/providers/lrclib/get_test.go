@@ -35,7 +35,7 @@ func TestGetLyrics(t *testing.T) {
 				},
 			},
 			ldata: lyricStruct.LyricsData{
-				Lyrics: []lyricStruct.Lyric{
+				Lyrics: []lyricStruct.Line{
 					{Timing: 344.18, Text: "\"He is the one who gave me the horse"},
 					{Timing: 346.74, Text: "So I could ride into the desert and see"},
 					{Timing: 350.77, Text: "The future.\""},
@@ -45,7 +45,7 @@ func TestGetLyrics(t *testing.T) {
 					{Timing: 365.29, Text: "The future.\""},
 					{Timing: 366.07, Text: ""},
 				},
-				LyricsState: types.LyricsStateSynced,
+				State: types.LyricsStateSynced,
 			},
 		},
 		{
@@ -59,7 +59,7 @@ func TestGetLyrics(t *testing.T) {
 				},
 			},
 			ldata: lyricStruct.LyricsData{
-				Lyrics: []lyricStruct.Lyric{
+				Lyrics: []lyricStruct.Line{
 					{Timing: 20.48, Text: "You're tough, but it's never been about you"},
 					{Timing: 23.86, Text: "You're free, but cement your feet, a statue"},
 					{Timing: 27.02, Text: "Your rules, but you'd rather make up something"},
@@ -95,7 +95,7 @@ func TestGetLyrics(t *testing.T) {
 					{Timing: 193.77, Text: "You tried and failed, all it fell, whoa"},
 					{Timing: 200.68, Text: ""},
 				},
-				LyricsState: types.LyricsStateSynced,
+				State: types.LyricsStateSynced,
 			},
 		},
 		{
@@ -109,7 +109,7 @@ func TestGetLyrics(t *testing.T) {
 				},
 			},
 			ldata: lyricStruct.LyricsData{
-				Lyrics: []lyricStruct.Lyric{
+				Lyrics: []lyricStruct.Line{
 					{Timing: 0, Text: "And here we stand now, intimate strangers in the end"},
 					{Timing: 0, Text: "With these cold sheets we lay between"},
 					{Timing: 0, Text: "We're holding onto what, makes us emptier again"},
@@ -138,7 +138,7 @@ func TestGetLyrics(t *testing.T) {
 					{Timing: 0, Text: "Hold my hand"},
 					{Timing: 0, Text: "Lover, we're not playing fair"},
 				},
-				LyricsState: types.LyricsStatePlain,
+				State: types.LyricsStatePlain,
 			},
 		},
 		{
@@ -152,8 +152,8 @@ func TestGetLyrics(t *testing.T) {
 				},
 			},
 			ldata: lyricStruct.LyricsData{
-				Lyrics:      []lyricStruct.Lyric{},
-				LyricsState: types.LyricsStateInstrumental,
+				Lyrics: []lyricStruct.Line{},
+				State:  types.LyricsStateInstrumental,
 			},
 		},
 		{
@@ -167,8 +167,8 @@ func TestGetLyrics(t *testing.T) {
 				},
 			},
 			ldata: lyricStruct.LyricsData{
-				Lyrics:      []lyricStruct.Lyric{},
-				LyricsState: types.LyricsStateNotFound,
+				Lyrics: []lyricStruct.Line{},
+				State:  types.LyricsStateNotFound,
 			},
 		},
 	}
@@ -176,11 +176,11 @@ func TestGetLyrics(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			got, err := lrclib.Provider{}.Get(tt.song)
-			if err != nil && !(tt.ldata.LyricsState == types.LyricsStateNotFound && err == errs.NotFound) {
+			if err != nil && !(tt.ldata.State == types.LyricsStateNotFound && err == errs.NotFound) {
 				t.Errorf("[tests/lyrics/providers/lrclib/get/%v] Error: %v", tt.name, err)
 				return
 			}
-			if !slices.Equal(got.Lyrics, tt.ldata.Lyrics) || got.LyricsState != tt.ldata.LyricsState {
+			if !slices.Equal(got.Lyrics, tt.ldata.Lyrics) || got.State != tt.ldata.State {
 				t.Errorf("[tests/lyrics/providers/lrclib/get/%v] Received %v, want %v", tt.name, got, tt.ldata)
 			}
 		})

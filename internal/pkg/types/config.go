@@ -63,8 +63,8 @@ const (
 	LocalLyricsSourceTTML     LocalLyricsSource = "ttml"
 )
 
-func IsValidLocalLyricsSource(str string) bool {
-	return str == string(LocalLyricsSourceEmbedded) ||
-		str == string(LocalLyricsSourceLRC) ||
-		str == string(LocalLyricsSourceTTML)
+func IsValidLocalLyricsSource(str LocalLyricsSource) bool {
+	return str == LocalLyricsSourceEmbedded ||
+		str == LocalLyricsSourceLRC ||
+		str == LocalLyricsSourceTTML
 }

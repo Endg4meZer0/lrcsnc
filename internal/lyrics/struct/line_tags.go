@@ -33,9 +33,8 @@ func (first *LineTags) IsEqualTo(second *LineTags) bool {
 }
 
 // IsWeakEqualTo returns if the tags are equal
-// in Key, IsBg and Agent fields
+// in IsBg and Agent fields
 func (first *LineTags) IsWeakEqualTo(second *LineTags) bool {
-	return first.Key == second.Key &&
-		first.IsBg == second.IsBg &&
+	return first.IsBg == second.IsBg &&
 		first.Agent == second.Agent
 }

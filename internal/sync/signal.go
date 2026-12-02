@@ -2,8 +2,8 @@ package sync
 
 import (
 	"fmt"
-	"lrcsnc/internal/output/pkg/event"
 	"lrcsnc/internal/output/server"
+	"lrcsnc/internal/pkg/event"
 	"lrcsnc/internal/pkg/global"
 	"lrcsnc/internal/pkg/log"
 	"lrcsnc/internal/pkg/types"
@@ -22,6 +22,13 @@ func messageReceiver() {
 					Name: global.Player.P.Name,
 				},
 			})
+			go server.EmitEvent(event.Event{
+				Type: event.EventTypeSongChanged,
+				Data: event.EventTypeSongChangedData{
+					Metadata: global.Player.P.Song.Metadata,
+				},
+			})
+			// FIXME: change to check for empty metadata
 			if global.Player.P.PlaybackStatus != types.PlaybackStatusStopped {
 				fetchLyrics()
 			}

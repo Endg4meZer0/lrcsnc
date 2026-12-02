@@ -92,7 +92,7 @@ func convertSynced(data string) (lyricStruct.LyricsData, error) {
 				},
 			},
 			Tags: lyricStruct.LineTags{
-				Key:           uint(i),
+				Key:           uint(i + 1),
 				IsBg:          isBg,
 				Agent:         1,
 				Translations:  nil,

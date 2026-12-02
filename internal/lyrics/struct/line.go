@@ -12,7 +12,7 @@ type Line struct {
 	Tags  LineTags
 }
 
-func (l Line) Text() string {
+func (l *Line) Text() string {
 	s := strings.Builder{}
 	for _, word := range l.Words {
 		_, err := s.WriteString(word.Text)
@@ -20,9 +20,38 @@ func (l Line) Text() string {
 			log.Error("lyrics/struct/Line.Text", "Failed to write word's text to strings.Builder: "+err.Error())
 			return "error string"
 		}
+
+		if !word.HasSpaceAfter {
+			continue
+		}
+		_, err = s.WriteRune(' ')
+		if err != nil {
+			log.Error("lyrics/struct/Line.Text", "Failed to write a space after the word to strings.Builder: "+err.Error())
+			return "error string"
+		}
 	}
 
 	return s.String()
+}
+
+func (l *Line) Equal(l2 *Line) bool {
+	return l.Text() == l2.Text() && l.Tags.IsWeakEqualTo(&l2.Tags)
+}
+
+func (l *Line) Start() float64 {
+	if len(l.Words) == 0 {
+		return -1 // should be invalid, in fact, but it should not happen anyway
+	}
+
+	return l.Words[0].Start
+}
+
+func (l *Line) End() float64 {
+	if len(l.Words) == 0 {
+		return -1 // should be invalid, in fact, but it should not happen anyway
+	}
+
+	return l.Words[len(l.Words)-1].End
 }
 
 type Lyrics []Line

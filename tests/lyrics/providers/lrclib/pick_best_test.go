@@ -71,11 +71,11 @@ func TestPickBestLyrics(t *testing.T) {
 			{Timing: 236, Text: "Reborn"},
 			{Timing: 242.68, Text: ""},
 		},
-		LyricsState: types.LyricsStateSynced,
+		State: types.LyricsStateSynced,
 	}
 
 	g, err := lrclib.Provider{}.Get(song)
-	if err != nil || ldata.LyricsState != g.LyricsState || slices.CompareFunc(g.Lyrics, ldata.Lyrics, func(l1 lyricStruct.Lyric, l2 lyricStruct.Lyric) int {
+	if err != nil || ldata.State != g.State || slices.CompareFunc(g.Lyrics, ldata.Lyrics, func(l1 lyricStruct.Line, l2 lyricStruct.Line) int {
 		if l1.Timing == l2.Timing && l1.Text == l2.Text {
 			return 0
 		} else if l1.Timing < l2.Timing {

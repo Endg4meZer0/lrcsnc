@@ -6,24 +6,14 @@ import (
 
 	"lrcsnc/internal/lyrics"
 	errs "lrcsnc/internal/lyrics/errors"
-	"lrcsnc/internal/output/pkg/event"
-	"lrcsnc/internal/output/server"
+	"lrcsnc/internal/pkg/event"
 	"lrcsnc/internal/pkg/global"
+	"lrcsnc/internal/server"
 )
 
 var lastDownloadStart time.Time
 
 func fetchLyrics() {
-	go server.EmitEvent(event.Event{
-		Type: event.EventTypeSongChanged,
-		Data: event.EventTypeSongChangedData{
-			Title:    global.Player.P.Song.Metadata.Title,
-			Artists:  global.Player.P.Song.Metadata.Artists,
-			Album:    global.Player.P.Song.Metadata.Album,
-			Duration: global.Player.P.Song.Metadata.Duration,
-		},
-	})
-
 	// This value will change on each new song changed event
 	// so if the download takes too long and the song was switched
 	// it can just store the necessary data in cache and forget about it

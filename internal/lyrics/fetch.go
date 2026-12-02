@@ -39,9 +39,13 @@ func Fetch() (lyricStruct.LyricsData, error) {
 	log.Debug("lyrics/fetch", "Trying to fetch lyrics using providers...")
 
 	go server.EmitEvent(event.Event{
-		Type: event.EventTypeLyricsStateChanged,
-		Data: event.EventTypeLyricsStateChangedData{
-			State: types.LyricsStateLoading,
+		Type: event.EventTypeLyricsDataChanged,
+		Data: event.EventTypeLyricsDataChangedData{
+			Data: lyricStruct.LyricsData{
+				Lyrics: nil,
+				State:  types.LyricsStateLoading,
+				Agents: make(map[uint]string),
+			},
 		},
 	})
 

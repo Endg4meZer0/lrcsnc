@@ -73,14 +73,14 @@ func (resp LrcLibResponse) toLyricsData() (out lyricStruct.LyricsData, err error
 	}
 
 	if resp.PlainLyrics != "" && resp.SyncedLyrics == "" {
-		out, err = formats.Formats[types.LyricsFormatLRC].Convert(resp.PlainLyrics)
+		out, err = formats.Formats[types.LyricsFormatLRC].ConvertFrom(resp.PlainLyrics)
 		if out.State != types.LyricsStatePlain {
 			return lyricStruct.New(), fmt.Errorf("failed to parse lyrics: expected plain lyrics, got %s", out.State)
 		}
 		return
 	}
 
-	out, err = formats.Formats[types.LyricsFormatLRC].Convert(resp.SyncedLyrics)
+	out, err = formats.Formats[types.LyricsFormatLRC].ConvertFrom(resp.SyncedLyrics)
 	if out.State != types.LyricsStateSyncedLine {
 		return lyricStruct.New(), fmt.Errorf("failed to parse lyrics: expected synced line lyrics, got %s", out.State)
 	}

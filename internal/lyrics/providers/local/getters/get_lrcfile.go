@@ -20,7 +20,7 @@ func (LRCFile) Get(songFilePath string) (lyricStruct.LyricsData, error) {
 		return lyricStruct.New(), err
 	}
 
-	data, err := formats.Formats[types.LyricsFormatLRC].Convert(string(lrc))
+	data, err := formats.Formats[types.LyricsFormatLRC].ConvertFrom(string(lrc))
 	if err != nil {
 		return lyricStruct.New(), err
 	}
