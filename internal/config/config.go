@@ -5,12 +5,12 @@ import (
 	"os"
 	"path"
 
+	"lrcsnc/internal/client"
 	"lrcsnc/internal/config/consts"
 	errs "lrcsnc/internal/config/errors"
 	configStruct "lrcsnc/internal/config/struct"
-	"lrcsnc/internal/output/client"
-	"lrcsnc/internal/output/pkg/event"
 	genericErrs "lrcsnc/internal/pkg/errors"
+	"lrcsnc/internal/pkg/event"
 	"lrcsnc/internal/pkg/global"
 	"lrcsnc/internal/pkg/log"
 
@@ -103,7 +103,7 @@ func Update() {
 		}
 	}
 
-	if !global.Config.C.Net.IsServer {
+	if !global.IsServer {
 		client.ReceiveEvent(event.Event{
 			Type: event.EventTypeConfigReloaded,
 			Data: nil,

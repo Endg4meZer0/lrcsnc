@@ -3,6 +3,7 @@ package event
 import (
 	lyricStruct "lrcsnc/internal/lyrics/struct"
 	"lrcsnc/internal/pkg/types"
+	playerStruct "lrcsnc/internal/player/struct"
 )
 
 func MakeDefaultEvent(et EventType) (e Event) {
@@ -19,25 +20,32 @@ func MakeDefaultEvent(et EventType) (e Event) {
 		}
 	case EventTypeSongChanged:
 		e.Data = EventTypeSongChangedData{
-			Title:    "",
-			Artists:  []string{""},
-			Album:    "",
-			Duration: 0,
+			Metadata: playerStruct.SongMetadata{
+				Title:        "",
+				Artists:      []string{},
+				Album:        "",
+				AlbumArtists: []string{},
+				AlbumArt:     "",
+				Url:          "",
+				Duration:     0.0,
+			},
 		}
 	case EventTypePlaybackStatusChanged:
 		e.Data = EventTypePlaybackStatusChangedData{
 			PlaybackStatus: types.PlaybackStatusStopped,
 		}
-	case EventTypeLyricsStateChanged:
-		e.Data = EventTypeLyricsStateChangedData{
-			State: types.LyricsStateLoading,
+	case EventTypeLyricsDataChanged:
+		e.Data = EventTypeLyricsDataChangedData{
+			Data: lyricStruct.New(),
 		}
-	case EventTypeActiveLyricChanged:
-		e.Data = EventTypeActiveLyricChangedData{
+	case EventTypeActiveLineChanged:
+		e.Data = EventTypeActiveLineChangedData{
+			Key: 0,
+		}
+	case EventTypeActiveWordChanged:
+		e.Data = EventTypeActiveWordChangedData{
 			Index:        -1,
-			Lyric:        lyricStruct.Line{Timing: 0, Text: ""},
-			Multiplier:   0,
-			TimeUntilEnd: 0,
+			TimeUntilEnd: 0.0,
 			Resync:       false,
 		}
 	case EventTypeOverwriteRequired:

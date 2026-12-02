@@ -5,7 +5,6 @@ import (
 	"os"
 	"path"
 	"strings"
-	"syscall"
 	"time"
 
 	"lrcsnc/internal/pkg/types"
@@ -19,11 +18,16 @@ type logMessage struct {
 	Msg        string
 }
 
+func (msg *logMessage) String() string {
+	return time.Now().Format(time.DateTime) + " [" + msg.ModulePath + "] " + strings.ToUpper(string(msg.Type)) + ": " + msg.Msg + "\n"
+}
+
 var logger *os.File
 var enabled = false
 var destination = os.ExpandEnv("$HOME/.local/state/lrcsnc/log")
 var level = types.LogLevelInfo
 var msgChan = make(chan logMessage)
+var FatalErrorCh = make(chan bool) // TODO: change to int and make proper error codes
 
 // Init initializes the logger.
 func Init() {
@@ -42,7 +46,7 @@ func Init() {
 	// A listener for messages to log
 	go func() {
 		for msg := range msgChan {
-			logger.WriteString(time.Now().Format(time.DateTime) + " [" + msg.ModulePath + "] " + strings.ToUpper(string(msg.Type)) + ": " + msg.Msg + "\n")
+			logger.WriteString(msg.String())
 			logger.Sync()
 		}
 	}()
@@ -97,8 +101,10 @@ func Error(modulePath string, message string) {
 // Doesn't write to file: instead uses stdout and stderr to ensure the message gets to user;
 // thus it doesn't require for logger to be initialized.
 func Fatal(modulePath string, message string) {
-	fmt.Fprintln(os.Stdout, "["+modulePath+"] "+strings.ToUpper(string(types.LogLevelFatal))+": "+message)
-	// An attempt at graceful shutdown
-	//   (I still did not learn contexts...)
-	syscall.Kill(syscall.Getpid(), syscall.SIGINT)
+	logMsg := logMessage{types.LogLevelFatal, modulePath, message}
+	logger.WriteString(logMsg.String())
+	logger.Sync()
+	fmt.Fprintln(os.Stdout, logMsg)
+	fmt.Fprintln(os.Stderr, logMsg)
+	FatalErrorCh <- true
 }

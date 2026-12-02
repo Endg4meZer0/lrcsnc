@@ -3,7 +3,7 @@ package server
 import (
 	"errors"
 	"io/fs"
-	"lrcsnc/internal/output/pkg/event"
+	"lrcsnc/internal/pkg/event"
 	"lrcsnc/internal/pkg/global"
 	"lrcsnc/internal/pkg/log"
 	"net"
@@ -20,9 +20,9 @@ type server struct {
 	// 1 - RateChanged
 	// 2 - SongChanged
 	// 3 - PlaybackStatusChanged
-	// 4 - LyricsStateChanged
-	// 5 - LyricsChanged
-	// 6 - ActiveLyricChanged
+	// 4 - LyricsDataChanged
+	// 5 - ActiveLineChanged
+	// 6 - ActiveWordChanged
 	// 7 - OverwriteRequired
 	lastEvents []event.Event
 }
@@ -31,29 +31,6 @@ var srv server
 
 func InitServer() {
 	global.Config.M.Lock()
-
-	// If we are not specifically server-mode...
-	if !global.Config.C.Net.IsServer {
-		// Check if we are in client mode.
-		if global.Config.C.Net.Protocol != "" {
-			global.Config.M.Unlock()
-			return
-		}
-
-		// If not, we must be in standalone mode, in which case
-		// the communication process will go internally.
-		srv = server{
-			protocol:    "",
-			listenPath:  "",
-			netListener: nil,
-			conns:       Connections{},
-			lastEvents:  nil,
-		}
-
-		global.Config.M.Unlock()
-		return
-	}
-
 	protocol := global.Config.C.Net.Protocol
 	listenPath := global.Config.C.Net.ListenAt
 	global.Config.M.Unlock()
@@ -127,11 +104,11 @@ func (s *server) handleEvent(e event.Event) {
 			s.lastEvents[2] = e
 		case event.EventTypePlaybackStatusChanged:
 			s.lastEvents[3] = e
-		case event.EventTypeLyricsStateChanged:
-			s.lastEvents[4] = e
 		case event.EventTypeLyricsDataChanged:
+			s.lastEvents[4] = e
+		case event.EventTypeActiveLineChanged:
 			s.lastEvents[5] = e
-		case event.EventTypeActiveLyricChanged:
+		case event.EventTypeActiveWordChanged:
 			s.lastEvents[6] = e
 		case event.EventTypeOverwriteRequired:
 			s.lastEvents[7] = e

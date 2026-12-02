@@ -26,14 +26,11 @@ func (c *client) changeOutput() error {
 		global.Config.C.Client.Destination = c.outputPath
 		return err
 	} else {
-		r := strings.NewReplacer(
-			"{pid}", strconv.Itoa(os.Getpid()),
-		)
-		c.tempFile = r.Replace(global.Config.C.Client.Destination + ".{pid}.tmp")
+		c.tempFile = fmt.Sprintf("%s.%s.tmp", global.Config.C.Client.Destination, strconv.Itoa(os.Getpid()))
 		// We'll try to open temp file here to see if it even works
 		_, err := os.OpenFile(c.tempFile, os.O_RDWR|os.O_CREATE|os.O_APPEND, 0o644)
 		if err != nil {
-			log.Error("output/client", fmt.Sprintf("Failed to open a temp write file (%s). The writes may not be atomic.", c.tempFile))
+			log.Warn("output/client", fmt.Sprintf("Failed to open a temp write file (%s). The writes will not be atomic.", c.tempFile))
 		}
 
 		c.outputDestination = newDest

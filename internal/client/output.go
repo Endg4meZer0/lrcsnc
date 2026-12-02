@@ -76,24 +76,24 @@ func (c *client) instrumentalLoop() {
 		global.Config.M.Lock()
 		global.Player.M.Lock()
 
-		note := global.Config.C.Client.Format.Instrumental.Symbol
-		j := int(global.Config.C.Client.Format.Instrumental.MaxSymbols + 1)
+		note := global.Config.C.Client.ExtraFormat.Instrumental.Symbol
+		j := int(global.Config.C.Client.ExtraFormat.Instrumental.MaxSymbols + 1)
 
 		// Only update instrumental stuff if there is an active song
 		if global.Player.P.PlaybackStatus != types.PlaybackStatusStopped {
 			var stringToPrint string
 
 			switch global.Player.P.Song.LyricsData.State {
-			case types.LyricsStateSyncedLine, types.LyricsStateInstrumental:
-				stringToPrint = strings.NewReplacer("%lyric%", "", "%multiplier%", "").Replace(global.Config.C.Client.Format.Lyric)
+			case types.LyricsStateSyncedWord, types.LyricsStateSyncedLine, types.LyricsStateInstrumental:
+				stringToPrint = strings.NewReplacer("%lyric%", "", "%multiplier%", "").Replace(global.Config.C.Client.Format.Line)
 			case types.LyricsStatePlain:
-				stringToPrint = global.Config.C.Client.Format.NoSyncedLyrics
+				stringToPrint = global.Config.C.Client.ExtraFormat.NoSyncedLyrics
 			case types.LyricsStateNotFound:
-				stringToPrint = global.Config.C.Client.Format.NoLyrics
+				stringToPrint = global.Config.C.Client.ExtraFormat.NoLyrics
 			case types.LyricsStateLoading:
-				stringToPrint = global.Config.C.Client.Format.LoadingLyrics
+				stringToPrint = global.Config.C.Client.ExtraFormat.LoadingLyrics
 			default:
-				stringToPrint = global.Config.C.Client.Format.ErrorMessage
+				stringToPrint = global.Config.C.Client.ExtraFormat.ErrorMessage
 			}
 
 			if len(stringToPrint) != 0 {
@@ -109,7 +109,7 @@ func (c *client) instrumentalLoop() {
 				i = 1
 			}
 		} else {
-			out = global.Config.C.Client.Format.NotPlaying
+			out = global.Config.C.Client.ExtraFormat.NotPlaying
 			stopWritingAfter = true
 		}
 		global.Player.M.Unlock()
@@ -128,7 +128,7 @@ func (c *client) instrumentalLoop() {
 		return
 	}
 
-	instrumentalTicker := time.NewTicker(time.Duration(global.Config.C.Client.Format.Instrumental.Interval*1000) * time.Millisecond)
+	instrumentalTicker := time.NewTicker(time.Duration(global.Config.C.Client.ExtraFormat.Instrumental.Interval*1000) * time.Millisecond)
 	for range instrumentalTicker.C {
 		if !c.instrumentalActive {
 			instrumentalTicker.Stop()

@@ -1,4 +1,4 @@
-package setup
+package server
 
 import (
 	"lrcsnc/internal/pkg/global"

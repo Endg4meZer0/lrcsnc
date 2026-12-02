@@ -9,13 +9,13 @@ type Event struct {
 type EventType string
 
 const (
-	EventTypeActiveLyricChanged    EventType = "ActiveLyricChanged"
+	EventTypeActiveWordChanged     EventType = "ActiveWordChanged"
+	EventTypeActiveLineChanged     EventType = "ActiveLineChanged"
 	EventTypeSongChanged           EventType = "SongChanged"
 	EventTypePlayerChanged         EventType = "PlayerChanged"
 	EventTypePlaybackStatusChanged EventType = "PlaybackStatusChanged"
 	EventTypeRateChanged           EventType = "RateChanged"
-	EventTypeLyricsStateChanged    EventType = "LyricsStateChanged"
-	EventTypeLyricsDataChanged     EventType = "LyricsChanged"
+	EventTypeLyricsDataChanged     EventType = "LyricsDataChanged"
 	EventTypeOverwriteRequired     EventType = "OverwriteRequired"
 	EventTypeServerClosed          EventType = "ServerClosed"
 	EventTypeConfigReloaded        EventType = "ConfigReloaded" // only for client

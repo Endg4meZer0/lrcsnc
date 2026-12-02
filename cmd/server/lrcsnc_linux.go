@@ -1,25 +1,25 @@
 //go:build linux
 
-package cmd
+package server
 
 import (
+	"fmt"
 	"os"
 	"os/signal"
 	"syscall"
 
 	"lrcsnc/internal/cache"
 	"lrcsnc/internal/config"
-	"lrcsnc/internal/output/client"
-	"lrcsnc/internal/output/server"
 	"lrcsnc/internal/pkg/global"
 	"lrcsnc/internal/pkg/log"
 	"lrcsnc/internal/player"
 	"lrcsnc/internal/player/controllers/mpris"
-	"lrcsnc/internal/setup"
+	"lrcsnc/internal/server"
+	setup "lrcsnc/internal/setup/server"
 	"lrcsnc/internal/sync"
 )
 
-func Start() {
+func Start() int {
 	// Handle all the general setup...
 	setup.Setup()
 	// ...and check for dependencies
@@ -29,7 +29,7 @@ func Start() {
 	player.Controller = mpris.Controller
 
 	// Start the USR1 signal listener for config updates
-	// TODO: replace with live file watcher
+	// TODO: replace with live file watcher (or Viper)
 	usr1Sig := make(chan os.Signal, 1)
 	signal.Notify(usr1Sig, syscall.SIGUSR1)
 
@@ -40,40 +40,29 @@ func Start() {
 		}
 	}()
 
-	// Initialize the client
-	// (only if not explicitly launched in server mode)
-	if !global.Config.C.Net.IsServer {
-		client.InitClient()
-		defer client.Close()
-	}
-
 	// Initialize the server
-	// (only if not explicitly launched in client mode)
-	if global.Config.C.Net.IsServer || global.Config.C.Net.Protocol == "" {
-		server.InitServer()
-		defer server.CloseServer()
+	server.InitServer()
+	defer server.CloseServer()
 
-		cache.Init()
-		defer cache.Close()
+	cache.Init()
+	defer cache.Close()
 
-		// Deploy the main watchers
-		sync.Start()
+	// Deploy the main watchers
+	sync.Start()
 
-		// Initialize the player listener session
-		err := player.Controller.Connect()
-		if err != nil {
-			log.Fatal("cmd", "Error when configuring player controller. Check logs for more info.")
-		}
-		defer player.Controller.Disconnect()
+	// Initialize the player listener session
+	err := player.Controller.Connect()
+	if err != nil {
+		log.Fatal("cmd", "Error when configuring player controller. Check logs for more info.")
 	}
+	defer player.Controller.Disconnect()
 
 	// Start the USR2 signal listener for cache removal
 	usr2Sig := make(chan os.Signal, 1)
 	signal.Notify(usr2Sig, syscall.SIGUSR2)
 
 	go func() {
-		for {
-			<-usr2Sig
+		for range usr2Sig {
 			song := global.Player.P.Song
 			cache.StorageInstance.Remove(&song)
 		}
@@ -83,7 +72,18 @@ func Start() {
 	signal.Notify(exitSigs, syscall.SIGINT, syscall.SIGTERM)
 
 	log.Info("cmd", "lrcsnc has started.")
+	fmt.Println("lrcsnc has started the server. Use any client to connect, e.g. \"lrcsnc-client\"")
 
-	<-exitSigs
-	log.Info("cmd", "Exit signal received, bye!")
+	select {
+	case <-exitSigs:
+		log.Info("cmd", "Exit signal received, bye!")
+		fmt.Println("Exit signal received, bye!")
+		return 0
+	case <-log.FatalErrorCh:
+		return 1
+	}
+}
+
+func main() {
+	os.Exit(Start())
 }

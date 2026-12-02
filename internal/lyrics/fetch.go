@@ -9,11 +9,11 @@ import (
 	errs "lrcsnc/internal/lyrics/errors"
 	"lrcsnc/internal/lyrics/providers"
 	lyricStruct "lrcsnc/internal/lyrics/struct"
-	"lrcsnc/internal/output/pkg/event"
-	"lrcsnc/internal/output/server"
+	"lrcsnc/internal/pkg/event"
 	"lrcsnc/internal/pkg/global"
 	"lrcsnc/internal/pkg/log"
 	"lrcsnc/internal/pkg/types"
+	"lrcsnc/internal/server"
 )
 
 // Fetch retrieves the lyrics data for the current song.

@@ -1,15 +1,15 @@
 package server
 
-import "lrcsnc/internal/output/pkg/event"
+import "lrcsnc/internal/pkg/event"
 
 var lastEventTypes []event.EventType = []event.EventType{
 	event.EventTypePlayerChanged,
 	event.EventTypeRateChanged,
 	event.EventTypeSongChanged,
 	event.EventTypePlaybackStatusChanged,
-	event.EventTypeLyricsStateChanged,
 	event.EventTypeLyricsDataChanged,
-	event.EventTypeActiveLyricChanged,
+	event.EventTypeActiveLineChanged,
+	event.EventTypeActiveWordChanged,
 	event.EventTypeOverwriteRequired,
 }
 

@@ -15,3 +15,4 @@ var Config = struct {
 
 // Version is linked through -X (check Makefile)
 var Version = "dev"
+var IsServer = true

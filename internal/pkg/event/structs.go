@@ -3,19 +3,15 @@ package event
 import (
 	lyricStruct "lrcsnc/internal/lyrics/struct"
 	"lrcsnc/internal/pkg/types"
+	playerStruct "lrcsnc/internal/player/struct"
 )
 
-type EventTypeActiveLyricChangedData struct {
-	// Index is the index of the new active lyric.
+type EventTypeActiveWordChangedData struct {
+	// Index is the index of the new active word among
+	// the array of words in the line.
 	Index int
-	// Lyric is lyric itself. If the lyric is empty, it is
-	// considered an instrumental lyric.
-	Lyric lyricStruct.Line
-	// Multiplier is the number of times the lyric repeated itself
-	// in the text up to this moment.
-	Multiplier int
 	// TimeUntilEnd is calculated here using just the timing
-	// of the current lyric and the next lyric (in seconds).
+	// of the current word and the next word (in seconds).
 	TimeUntilEnd float64
 	// Resync represents if a resynchronization happened
 	// server-side. The client itself should decide onto
@@ -24,11 +20,13 @@ type EventTypeActiveLyricChangedData struct {
 	Resync bool
 }
 
+type EventTypeActiveLineChangedData struct {
+	// Key is the ID of the new active line.
+	Key uint
+}
+
 type EventTypeSongChangedData struct {
-	Title    string
-	Artists  []string
-	Album    string
-	Duration float64
+	Metadata playerStruct.SongMetadata
 }
 
 type EventTypePlayerChangedData struct {
@@ -43,12 +41,8 @@ type EventTypeRateChangedData struct {
 	Rate float64
 }
 
-type EventTypeLyricsStateChangedData struct {
-	State types.LyricsState
-}
-
-type EventTypeLyricsChangedData struct {
-	Lyrics lyricStruct.Lyrics
+type EventTypeLyricsDataChangedData struct {
+	Data lyricStruct.LyricsData
 }
 
 type EventTypeOverwriteRequiredData struct {

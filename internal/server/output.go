@@ -4,8 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"lrcsnc/internal/output/client"
-	"lrcsnc/internal/output/pkg/event"
+	"lrcsnc/internal/pkg/event"
 	"lrcsnc/internal/pkg/log"
 	"net"
 	"syscall"
@@ -13,11 +12,6 @@ import (
 )
 
 func (s *server) sendEvent(e event.Event) {
-	if s.protocol == "" {
-		client.ReceiveEvent(e)
-		return
-	}
-
 	d, err := json.Marshal(e)
 	if err != nil {
 		log.Fatal("output/server", "sendEvent returned error during marshalling data. What's up? Error: "+err.Error())

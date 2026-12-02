@@ -35,5 +35,5 @@ func (c *client) formatLyric(mult int) string {
 		"%multiplier%", multiplier,
 	)
 
-	return replacer.Replace(global.Config.C.Client.Format.Lyric)
+	return replacer.Replace(global.Config.C.Client.Format.Line)
 }
